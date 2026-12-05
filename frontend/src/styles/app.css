@@ -152,6 +152,18 @@
   }
   /* Nhấp sáng theo phách: đặt --nova-beat theo BPM. */
   .nova-pulse { animation: nova-pulse var(--nova-beat) var(--nova-ease-out) infinite; }
+
+  /* Ô sequencer: bật = phát sáng màu dòng nhạc; bước đang chạy = loé trắng. */
+  .nova-step-on {
+    background: var(--step-color);
+    box-shadow: 0 0 calc(10px * var(--nova-glow-strength)) var(--step-color);
+  }
+  .nova-step-playing { outline: 1px solid var(--nova-text); outline-offset: -1px; transform: scaleY(1.12); }
+  .nova-step-on.nova-step-playing {
+    box-shadow:
+      0 0 calc(6px * var(--nova-glow-strength)) #fff,
+      0 0 calc(22px * var(--nova-glow-strength)) var(--step-color);
+  }
 }
 @keyframes nova-spin { to { --nova-angle: 360deg; } }
 @keyframes nova-pulse {
@@ -163,4 +175,5 @@
   .nova-enter, .nova-panel, .nova-bracket { animation: nova-fade 100ms linear both; }
   .nova-flash, .nova-scan { animation: none; }
   .nova-beam::before, .nova-pulse { animation: none; }
+  .nova-step-playing { transform: none; }
 }

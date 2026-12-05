@@ -30,7 +30,49 @@
   },
   "studio": {
     "title": "Studio",
-    "soon": "Trợ lý LLM đã sẵn sàng. Studio viết lời có ở giai đoạn 2; nhạc ký hiệu ở giai đoạn 3."
+    "genres": "Dòng nhạc",
+    "preset": "Thông số",
+    "key": "Tông",
+    "swing": "Swing",
+    "flow": "Âm tiết/ô nhịp",
+    "roadmap": "Sắp có",
+    "soonItems": {
+      "generate": "Sinh nhạc AI (Lyria, ACE-Step)",
+      "stems": "Tách stem giọng / beat",
+      "vocal": "Thu âm & chấm cao độ giọng",
+      "mcp": "Kết nối MCP với công cụ khác"
+    },
+    "play": "Phát",
+    "stop": "Dừng",
+    "position": "Ô nhịp . phách",
+    "bpm": "BPM",
+    "volume": "Âm lượng",
+    "reset": "Mẫu gốc",
+    "clear": "Xoá hết",
+    "visualizer": "Phổ âm thanh phát sáng theo beat",
+    "pressPlay": "Nhấn ▶ hoặc phím cách để nghe beat",
+    "sequencer": "Beat 16 bước",
+    "tracks": {
+      "kick": "Kick",
+      "snare": "Snare",
+      "hat": "Hi-hat",
+      "bass": "808"
+    },
+    "step": "{{track}} bước {{step}}",
+    "workspace": "Không gian làm việc",
+    "tabs": {
+      "lyrics": "Lời",
+      "ai": "Trợ lý AI"
+    },
+    "lyrics": "Lời bài hát",
+    "syllables": "Số âm tiết mỗi dòng",
+    "lyricsHint": "Mỗi dòng là một ô nhịp. Gợi ý {{min}}–{{max}} âm tiết; [Verse], [Hook] để chia đoạn.",
+    "lyricsStats": "{{bars}} ô nhịp · ~{{seconds}} giây",
+    "fit": {
+      "short": "Hơi ngắn so với flow",
+      "ok": "Vừa flow",
+      "long": "Dài, phải rap nhanh"
+    }
   },
   "genre": {
     "hiphop": "Hip-hop / Trap",

@@ -30,7 +30,49 @@
   },
   "studio": {
     "title": "Studio",
-    "soon": "The LLM assistant is ready. The lyrics studio arrives in phase 2; symbolic music in phase 3."
+    "genres": "Genres",
+    "preset": "Preset",
+    "key": "Key",
+    "swing": "Swing",
+    "flow": "Syllables/bar",
+    "roadmap": "Coming soon",
+    "soonItems": {
+      "generate": "AI music generation (Lyria, ACE-Step)",
+      "stems": "Vocal / beat stem separation",
+      "vocal": "Vocal recording & pitch scoring",
+      "mcp": "MCP connections to other tools"
+    },
+    "play": "Play",
+    "stop": "Stop",
+    "position": "Bar . beat",
+    "bpm": "BPM",
+    "volume": "Volume",
+    "reset": "Preset",
+    "clear": "Clear",
+    "visualizer": "Glowing spectrum reacting to the beat",
+    "pressPlay": "Press ▶ or Space to hear the beat",
+    "sequencer": "16-step beat",
+    "tracks": {
+      "kick": "Kick",
+      "snare": "Snare",
+      "hat": "Hi-hat",
+      "bass": "808"
+    },
+    "step": "{{track}} step {{step}}",
+    "workspace": "Workspace",
+    "tabs": {
+      "lyrics": "Lyrics",
+      "ai": "AI assistant"
+    },
+    "lyrics": "Lyrics",
+    "syllables": "Syllables per line",
+    "lyricsHint": "Each line is one bar. Aim for {{min}}–{{max}} syllables; use [Verse], [Hook] for sections.",
+    "lyricsStats": "{{bars}} bars · ~{{seconds}} s",
+    "fit": {
+      "short": "Short for this flow",
+      "ok": "Fits the flow",
+      "long": "Long — fast flow needed"
+    }
   },
   "genre": {
     "hiphop": "Hip-hop / Trap",

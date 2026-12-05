@@ -30,7 +30,7 @@ export function formatCost(usd: number | null): string {
   return usd < 0.01 ? `$${usd.toFixed(4)}` : `$${usd.toFixed(2)}`;
 }
 
-export function Assistant() {
+export function Assistant({ systemPrompt }: { systemPrompt?: string } = {}) {
   const { t } = useTranslation();
   const [models, setModels] = useState<ModelInfo[]>([]);
   const [modelsError, setModelsError] = useState(false);
@@ -89,7 +89,7 @@ export function Assistant() {
       await streamChat(
         {
           task,
-          messages: history,
+          messages: systemPrompt ? [{ role: "system", content: systemPrompt }, ...history] : history,
           model: pinned ? { provider: pinned.provider, id: pinned.id } : null,
         },
         (ev) => {
@@ -109,7 +109,7 @@ export function Assistant() {
   }
 
   return (
-    <Panel glass className="flex flex-col gap-3">
+    <Panel glass className="flex min-h-0 flex-col gap-3">
       <div className="flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1 text-xs text-muted">
           {t("assistant.model")}

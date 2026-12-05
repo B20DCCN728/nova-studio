@@ -125,6 +125,7 @@ genres/          mỗi dòng nhạc = một GenreProfile (dữ liệu + strategy
 
 | # | Việc | Hoàn thành khi |
 |---|---|---|
+| 5.0 ✅ | Khung Studio làm sớm theo yêu cầu: 3 cột (dòng nhạc · transport + visualizer 2D Canvas + beat 16 bước Web Audio · lời đếm âm tiết + trợ lý AI có ngữ cảnh bài) | Phát beat thật, visualizer phản ứng âm thanh, test |
 | 5.1 | Waveform phát sáng (wavesurfer.js + regions, playhead glow) | Zoom, chọn vùng, lặp vùng |
 | 5.2 | Visualizer 3D: R3F + bloom + `AnalyserNode` (hạt nổ theo kick, vòng sáng theo bass) | ≥ 60fps trên máy tầm trung |
 | 5.3 | Chủ đề theo dòng nhạc (phonk tím đỏ + nhiễu VHS, K-pop pastel neon, drill tối lạnh, lo-fi hạt film) | Đổi dòng nhạc đổi chủ đề mượt |
