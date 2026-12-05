@@ -16,6 +16,7 @@ testpaths = ["tests"]
 pythonpath = ["."]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["ignore::DeprecationWarning:fastapi.telemetry._api"]
 
 [tool.ruff]
 line-length = 100
@@ -32,6 +33,8 @@ python_version = "3.12"
 strict = true
 files = ["app", "tests"]
 plugins = ["pydantic.mypy"]
+# Container dùng port trừu tượng (ABC) làm khoá: type[Port] là thiết kế, không phải lỗi.
+disable_error_code = ["type-abstract"]
 
 [dependency-groups]
 dev = [
