@@ -1,0 +1,98 @@
+/* Token "Nova Neon" (kế thừa cấu trúc Arkham Tactical). Contrast được kiểm tra trong tokens.test.ts. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --nova-bg: #07060d;
+  --nova-surface-1: #0f0d1a;
+  --nova-surface-2: #171427;
+  --nova-border: #2a2540;
+  --nova-grid: rgb(192 132 252 / 0.07);
+  --nova-text: #ece9ff;
+  --nova-text-muted: #a59fc7;
+  --nova-accent: #c084fc;
+  --nova-accent-2: #22d3ee;
+  --nova-on-accent: #1a0b2e;
+  --nova-warning: #fbbf24;
+  --nova-danger: #fb7185;
+  --nova-success: #34d399;
+  --nova-genre-hiphop: #fbbf24;
+  --nova-genre-pop: #f9a8d4;
+  --nova-genre-kpop: #c4b5fd;
+  --nova-genre-phonk: #f87171;
+  --nova-genre-drill: #7dd3fc;
+  --nova-genre-vpop: #6ee7b7;
+  --nova-glass: rgb(23 20 39 / 0.72);
+  --nova-blur: 14px;
+  --nova-border-width: 1px;
+  --nova-glow-strength: 1;
+  --nova-glow: 0 0 0 1px var(--nova-accent), 0 0 16px rgb(192 132 252 / 0.45),
+    0 0 40px rgb(34 211 238 / 0.15);
+  --nova-glow-strong: 0 0 0 1px var(--nova-accent), 0 0 28px rgb(192 132 252 / 0.75),
+    0 0 64px rgb(34 211 238 / 0.35);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --nova-bg: #f5f3ff;
+  --nova-surface-1: #ffffff;
+  --nova-surface-2: #faf8ff;
+  --nova-border: #d8d2f0;
+  --nova-grid: rgb(76 29 149 / 0.06);
+  --nova-text: #1b1530;
+  --nova-text-muted: #554d75;
+  --nova-accent: #7e22ce;
+  --nova-accent-2: #0e7490;
+  --nova-on-accent: #ffffff;
+  --nova-warning: #b45309;
+  --nova-danger: #be123c;
+  --nova-success: #047857;
+  --nova-genre-hiphop: #92400e;
+  --nova-genre-pop: #be185d;
+  --nova-genre-kpop: #6d28d9;
+  --nova-genre-phonk: #b91c1c;
+  --nova-genre-drill: #0369a1;
+  --nova-genre-vpop: #047857;
+  --nova-glass: rgb(255 255 255 / 0.8);
+  --nova-glow-strength: 0.5;
+  --nova-glow: 0 0 0 2px var(--nova-accent), 0 0 14px rgb(126 34 206 / 0.25);
+  --nova-glow-strong: 0 0 0 2px var(--nova-accent), 0 0 24px rgb(126 34 206 / 0.4);
+}
+
+/* Tương phản cao: bỏ toàn bộ quầng sáng, chỉ giữ viền rõ. */
+[data-theme="high-contrast"] {
+  color-scheme: dark;
+  --nova-bg: #000000;
+  --nova-surface-1: #000000;
+  --nova-surface-2: #0b0b0b;
+  --nova-border: #e5e7eb;
+  --nova-grid: transparent;
+  --nova-text: #ffffff;
+  --nova-text-muted: #e5e7eb;
+  --nova-accent: #e9d5ff;
+  --nova-accent-2: #a5f3fc;
+  --nova-on-accent: #000000;
+  --nova-warning: #fcd34d;
+  --nova-danger: #fda4af;
+  --nova-success: #6ee7b7;
+  --nova-genre-hiphop: #fde68a;
+  --nova-genre-pop: #fbcfe8;
+  --nova-genre-kpop: #ddd6fe;
+  --nova-genre-phonk: #fecaca;
+  --nova-genre-drill: #bae6fd;
+  --nova-genre-vpop: #a7f3d0;
+  --nova-glass: #000000;
+  --nova-blur: 0px;
+  --nova-border-width: 2px;
+  --nova-glow-strength: 0;
+  --nova-glow: 0 0 0 2px var(--nova-accent);
+  --nova-glow-strong: 0 0 0 3px var(--nova-accent);
+}
+
+:root {
+  --nova-chamfer: 6px;
+  --nova-radius: 10px;
+  --nova-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --nova-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Nhịp pulse mặc định = 1 phách ở 120 BPM; studio cập nhật theo BPM bài đang mở. */
+  --nova-beat: 500ms;
+}

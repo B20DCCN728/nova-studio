@@ -1,0 +1,72 @@
+{
+  "app": {
+    "name": "Nova Studio",
+    "tagline": "AI songwriting for rappers and singers"
+  },
+  "nav": {
+    "home": "Home",
+    "studio": "Studio",
+    "main": "Main navigation",
+    "language": "Language"
+  },
+  "home": {
+    "genres": "Supported genres",
+    "api": "Server",
+    "api_checking": "Checking",
+    "api_ok": "Online",
+    "api_down": "Offline",
+    "llm": {
+      "title": "Every LLM",
+      "body": "Claude, GPT, Gemini, DeepSeek, Qwen and local models via Ollama behind one interface."
+    },
+    "lyrics": {
+      "title": "Lyrics & flow",
+      "body": "Multisyllabic rhymes, BPM flow grid, Vietnamese tone-to-melody checks."
+    },
+    "audio": {
+      "title": "Audio",
+      "body": "From idea to instantly playable MIDI, then to a full song with vocals."
+    }
+  },
+  "studio": {
+    "title": "Studio",
+    "soon": "The lyrics studio arrives in phase 2; symbolic music in phase 3."
+  },
+  "genre": {
+    "hiphop": "Hip-hop / Trap",
+    "pop": "Pop",
+    "kpop": "K-pop",
+    "phonk": "Phonk",
+    "drill": "Drill",
+    "vpop": "V-pop"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to home"
+  },
+  "theme": {
+    "label": "Theme",
+    "dark": "Dark",
+    "light": "Light",
+    "high-contrast": "High contrast"
+  },
+  "command": {
+    "open": "Command palette",
+    "shortcuts": "Shortcuts",
+    "choose": "Choose command",
+    "close": "Close",
+    "pages": "Pages",
+    "actions": "Actions",
+    "placeholder": "Type a command or page…",
+    "empty": "No matching command."
+  },
+  "motion": {
+    "loading": "Loading",
+    "skip": "Skip",
+    "boot": {
+      "engine": "Starting module core",
+      "models": "Connecting AI models",
+      "studio": "Opening studio"
+    }
+  }
+}

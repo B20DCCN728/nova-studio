@@ -1,0 +1,72 @@
+{
+  "app": {
+    "name": "Nova Studio",
+    "tagline": "Sáng tác cùng AI cho rapper và ca sĩ"
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "studio": "Studio",
+    "main": "Điều hướng chính",
+    "language": "Ngôn ngữ"
+  },
+  "home": {
+    "genres": "Dòng nhạc hỗ trợ",
+    "api": "Máy chủ",
+    "api_checking": "Đang kiểm tra",
+    "api_ok": "Hoạt động",
+    "api_down": "Mất kết nối",
+    "llm": {
+      "title": "Mọi LLM",
+      "body": "Claude, GPT, Gemini, DeepSeek, Qwen và model chạy local qua Ollama, dùng chung một giao diện."
+    },
+    "lyrics": {
+      "title": "Lời & flow",
+      "body": "Dò vần đa âm tiết, lưới flow theo BPM, kiểm tra thanh điệu tiếng Việt với giai điệu."
+    },
+    "audio": {
+      "title": "Âm thanh",
+      "body": "Từ ý tưởng đến MIDI nghe ngay, rồi thành bài có giọng hát."
+    }
+  },
+  "studio": {
+    "title": "Studio",
+    "soon": "Studio viết lời có ở giai đoạn 2; nhạc ký hiệu ở giai đoạn 3."
+  },
+  "genre": {
+    "hiphop": "Hip-hop / Trap",
+    "pop": "Pop",
+    "kpop": "K-pop",
+    "phonk": "Phonk",
+    "drill": "Drill",
+    "vpop": "V-pop"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "back": "Về trang chủ"
+  },
+  "theme": {
+    "label": "Giao diện",
+    "dark": "Tối",
+    "light": "Sáng",
+    "high-contrast": "Tương phản cao"
+  },
+  "command": {
+    "open": "Bảng lệnh",
+    "shortcuts": "Phím tắt",
+    "choose": "Chọn lệnh",
+    "close": "Đóng",
+    "pages": "Trang",
+    "actions": "Thao tác",
+    "placeholder": "Gõ lệnh hoặc tên trang…",
+    "empty": "Không có lệnh phù hợp."
+  },
+  "motion": {
+    "loading": "Đang tải",
+    "skip": "Bỏ qua",
+    "boot": {
+      "engine": "Khởi động lõi module",
+      "models": "Kết nối các model AI",
+      "studio": "Mở studio"
+    }
+  }
+}
