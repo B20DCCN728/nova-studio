@@ -196,3 +196,13 @@ async def test_list_models() -> None:
     p, seen = provider(lambda _: httpx.Response(200, json={"data": [{"id": "b"}, {"id": "a"}]}))
     assert await p.list_models() == ["a", "b"]
     assert str(seen[0].url) == "https://api.test/v1/models"
+
+
+async def test_extra_body_is_merged_but_cannot_override_core_fields() -> None:
+    p, seen = provider(
+        lambda _: chat("ok"), extra_body={"reasoning_effort": "none", "model": "evil"}
+    )
+    await p.complete(REQ)
+    body = json.loads(seen[0].content)
+    assert body["reasoning_effort"] == "none"
+    assert body["model"] == "m1"

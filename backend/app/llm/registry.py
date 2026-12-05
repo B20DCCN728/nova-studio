@@ -40,6 +40,7 @@ class OpenAICompatProviderSpec(_Strict):
     stream_usage: bool = True
     max_tokens_field: Literal["max_tokens", "max_completion_tokens"] = "max_tokens"
     timeout_seconds: float = 120.0
+    extra_body: dict[str, Any] = Field(default_factory=dict)
 
 
 ProviderSpec = Annotated[
@@ -128,5 +129,6 @@ def build_provider(
         stream_usage=spec.stream_usage,
         max_tokens_field=spec.max_tokens_field,
         timeout_seconds=spec.timeout_seconds,
+        extra_body=spec.extra_body,
     )
     return OpenAICompatibleProvider(config, secrets)

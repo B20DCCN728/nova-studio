@@ -46,6 +46,8 @@ class OpenAICompatConfig:
     max_tokens_field: Literal["max_tokens", "max_completion_tokens"] = "max_tokens"
     timeout_seconds: float = 120.0
     extra_headers: Mapping[str, str] = field(default_factory=dict)
+    # Tham số riêng của máy chủ, gộp vào body (vd. Ollama: reasoning_effort=none để tắt suy nghĩ).
+    extra_body: Mapping[str, Any] = field(default_factory=dict)
 
 
 class OpenAICompatibleProvider(LLMProvider):
@@ -111,7 +113,7 @@ class OpenAICompatibleProvider(LLMProvider):
             ]
         if stream and self._config.stream_usage:
             body["stream_options"] = {"include_usage": True}
-        return body
+        return {**self._config.extra_body, **body}
 
     def _url(self, path: str) -> str:
         return f"{self._config.base_url.rstrip('/')}/{path}"

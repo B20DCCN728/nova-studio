@@ -36,6 +36,8 @@ providers:
     base_url: ${NOVA_OLLAMA_URL:-http://localhost:11434}/v1
     local: true
     timeout_seconds: 300
+    # Model suy luận nhỏ (qwen3) tiêu hết token vào phần suy nghĩ → tắt để trả lời ngay.
+    extra_body: {reasoning_effort: none}
 
 models:
   - {id: claude-opus-5-5, provider: anthropic, label: Claude Opus 5.5, tier: strong,
