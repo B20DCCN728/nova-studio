@@ -1,15 +1,25 @@
 """Module LLM: nạp model registry, dựng provider cho từng nhà cung cấp, API tra cứu model."""
 
-from typing import Annotated
+from typing import Annotated, Any
 
 from fastapi import APIRouter, HTTPException, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.config import Settings
 from app.core import Container, EventBus, Module
 from app.core.deps import inject
 from app.llm.registry import Capability, ModelRegistry, Tier, build_provider
-from app.ports.llm import LLMError, LLMProvider
+from app.llm.router import LLMRouter, ModelRef, NoModelAvailable, Task
+from app.ports.llm import (
+    CompletionRequest,
+    LLMAuthError,
+    LLMError,
+    LLMOutputError,
+    LLMProvider,
+    LLMRateLimited,
+    Message,
+    Role,
+)
 from app.ports.secrets import SecretStore
 
 
@@ -29,6 +39,46 @@ class ModelOut(BaseModel):
     local: bool
     # Có khoá (hoặc là model local) — chưa đảm bảo máy chủ local đang chạy.
     available: bool
+
+
+class MessageIn(BaseModel):
+    role: Role
+    content: str = Field(max_length=200_000)
+
+
+class ModelRefIn(BaseModel):
+    provider: str
+    id: str
+
+
+class CompleteIn(BaseModel):
+    task: Task = "chat"
+    messages: list[MessageIn] = Field(min_length=1, max_length=500)
+    model: ModelRefIn | None = None
+    allow_fallback: bool = True
+    max_tokens: int = Field(default=1024, ge=1, le=64_000)
+    json_schema: dict[str, Any] | None = None
+
+
+class CompleteOut(BaseModel):
+    text: str
+    data: Any = None
+    provider: str
+    model: str
+    input_tokens: int
+    output_tokens: int
+    cost_usd: float | None
+    stop_reason: str | None
+
+
+def http_error(error: LLMError) -> HTTPException:
+    if isinstance(error, NoModelAvailable):
+        return HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, str(error))
+    if isinstance(error, LLMRateLimited):
+        return HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, str(error))
+    if isinstance(error, LLMAuthError | LLMOutputError):
+        return HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(error))
+    return HTTPException(status.HTTP_502_BAD_GATEWAY, str(error))
 
 
 class LLMModule(Module):
@@ -53,6 +103,16 @@ class LLMModule(Module):
             ),
         )
 
+        container.register(
+            LLMRouter,
+            lambda c: LLMRouter(
+                c.resolve(ModelRegistry),
+                c.resolve(LLMProviders),
+                c.resolve(SecretStore),
+                c.resolve(EventBus),
+            ),
+        )
+
     async def start(self, container: Container, events: EventBus) -> None:
         container.resolve(LLMProviders)  # nạp registry ngay khi khởi động để lỗi YAML lộ sớm
 
@@ -61,6 +121,7 @@ class LLMModule(Module):
         Registry = Annotated[ModelRegistry, inject(ModelRegistry)]
         Store = Annotated[SecretStore, inject(SecretStore)]
         Providers = Annotated[LLMProviders, inject(LLMProviders)]
+        Router = Annotated[LLMRouter, inject(LLMRouter)]
 
         @router.get("/models")
         def list_models(registry: Registry, store: Store) -> list[ModelOut]:
@@ -92,5 +153,32 @@ class LLMModule(Module):
                 return await providers[provider].list_models()
             except LLMError as error:
                 raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(error)) from None
+
+        @router.post("/complete")
+        async def complete(body: CompleteIn, llm: Router) -> CompleteOut:
+            request = CompletionRequest(
+                model="",
+                messages=tuple(Message(m.role, m.content) for m in body.messages),
+                max_tokens=body.max_tokens,
+                json_schema=body.json_schema,
+            )
+            pinned = ModelRef(body.model.provider, body.model.id) if body.model else None
+            try:
+                routed = await llm.complete(
+                    body.task, request, pinned=pinned, allow_fallback=body.allow_fallback
+                )
+            except LLMError as error:
+                raise http_error(error) from None
+            usage = routed.completion.usage
+            return CompleteOut(
+                text=routed.completion.text,
+                data=routed.completion.data,
+                provider=routed.model.provider,
+                model=routed.model.id,
+                input_tokens=usage.input_tokens,
+                output_tokens=usage.output_tokens,
+                cost_usd=routed.cost,
+                stop_reason=routed.completion.stop_reason,
+            )
 
         return [router]

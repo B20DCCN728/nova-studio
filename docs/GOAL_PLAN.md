@@ -88,7 +88,7 @@ genres/          mỗi dòng nhạc = một GenreProfile (dữ liệu + strategy
 | 1.1 🟡 | Port `LLMProvider` (stream, tool call, JSON schema output) + adapter OpenAI-compatible | Chạy được với Ollama local và ít nhất 2 API (DeepSeek, Qwen) — *code + test giả lập xong; còn chạy thật (cần cài Ollama, khoá DeepSeek/Qwen)* |
 | 1.2 ✅ | Adapter native Claude (Opus/Sonnet/Haiku 5.5) và Gemini | Stream + tool use + structured output qua cùng port — *Claude qua SDK `anthropic`; Gemini qua endpoint OpenAI-compatible chính thức (SDK `google-genai` để dành cho Lyria ở 4.1)* |
 | 1.3 ✅ | Model registry YAML: tên, nhà cung cấp, năng lực, giá | Thêm model mới không sửa code |
-| 1.4 | Router theo tác vụ (gợi ý vần → model nhanh; viết cả bài → model mạnh) + fallback local khi mất mạng | Test router chọn đúng; rút mạng vẫn chạy bằng Ollama |
+| 1.4 ✅ | Router theo tác vụ (gợi ý vần → model nhanh; viết cả bài → model mạnh) + fallback local khi mất mạng | Test router chọn đúng; rút mạng vẫn chạy bằng Ollama |
 | 1.5 | UI chọn model, stream token, đồng hồ token/chi phí | Đổi model giữa chừng không mất ngữ cảnh |
 
 ## Giai đoạn 2 — Lời nhạc (tuần 3–4)
