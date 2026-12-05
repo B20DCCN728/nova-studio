@@ -1,0 +1,72 @@
+# Model registry của Nova Studio. Thêm nhà cung cấp/model bằng cách sửa file này.
+# kind: anthropic (SDK chính thức) | openai_compat (mọi máy chủ nói giao thức OpenAI).
+# api_key: tên khoá trong keychain (đặt qua UI/PUT /secrets/{tên} hoặc NOVA_KEY_<TÊN> trong .env).
+# price: USD / 1 triệu token. Giá và tên model ngoài Anthropic thay đổi thường xuyên —
+# kiểm tra bảng giá nhà cung cấp; dùng GET /llm/providers/{tên}/models để xem model thật có.
+
+providers:
+  anthropic:
+    kind: anthropic
+    api_key: anthropic
+  openai:
+    kind: openai_compat
+    base_url: https://api.openai.com/v1
+    api_key: openai
+    max_tokens_field: max_completion_tokens
+  gemini:
+    kind: openai_compat
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    api_key: gemini
+  deepseek:
+    kind: openai_compat
+    base_url: https://api.deepseek.com/v1
+    api_key: deepseek
+    structured_output: json_object
+  qwen:
+    kind: openai_compat
+    base_url: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+    api_key: dashscope
+    structured_output: json_object
+  openrouter:
+    kind: openai_compat
+    base_url: https://openrouter.ai/api/v1
+    api_key: openrouter
+  ollama:
+    kind: openai_compat
+    base_url: ${NOVA_OLLAMA_URL:-http://localhost:11434}/v1
+    local: true
+    timeout_seconds: 300
+
+models:
+  - {id: claude-opus-5-5, provider: anthropic, label: Claude Opus 5.5, tier: strong,
+     capabilities: [stream, tools, json_schema, reasoning, vision, vietnamese],
+     context_window: 1000000, price: {input: 4, output: 20}}
+  - {id: claude-sonnet-5-5, provider: anthropic, label: Claude Sonnet 5.5, tier: balanced,
+     capabilities: [stream, tools, json_schema, reasoning, vision, vietnamese],
+     context_window: 1000000, price: {input: 2, output: 10}}
+  - {id: claude-haiku-5-5, provider: anthropic, label: Claude Haiku 5.5, tier: fast,
+     capabilities: [stream, tools, json_schema, vision, vietnamese],
+     context_window: 1000000, price: {input: 0.1, output: 0.5}}
+  - {id: gpt-5, provider: openai, label: GPT-5, tier: strong,
+     capabilities: [stream, tools, json_schema, reasoning, vision, vietnamese]}
+  - {id: gpt-5-mini, provider: openai, label: GPT-5 mini, tier: fast,
+     capabilities: [stream, tools, json_schema, vietnamese]}
+  - {id: gemini-2.5-pro, provider: gemini, label: Gemini 2.5 Pro, tier: strong,
+     capabilities: [stream, tools, json_schema, reasoning, vision, vietnamese]}
+  - {id: gemini-2.5-flash, provider: gemini, label: Gemini 2.5 Flash, tier: fast,
+     capabilities: [stream, tools, json_schema, vision, vietnamese]}
+  - {id: deepseek-chat, provider: deepseek, label: DeepSeek Chat, tier: balanced,
+     capabilities: [stream, tools, json_schema, vietnamese]}
+  - {id: deepseek-reasoner, provider: deepseek, label: DeepSeek Reasoner, tier: strong,
+     capabilities: [stream, json_schema, reasoning, vietnamese]}
+  - {id: qwen-max, provider: qwen, label: Qwen Max, tier: strong,
+     capabilities: [stream, tools, json_schema, vietnamese]}
+  - {id: qwen-plus, provider: qwen, label: Qwen Plus, tier: balanced,
+     capabilities: [stream, tools, json_schema, vietnamese]}
+  - {id: openrouter/auto, provider: openrouter, label: OpenRouter Auto, tier: balanced,
+     capabilities: [stream, tools, json_schema, vietnamese]}
+  # Local — vừa GPU 4GB VRAM (bản lượng tử hoá). Tải bằng: ollama pull <id>
+  - {id: "qwen3:4b", provider: ollama, label: Qwen3 4B (local), tier: balanced,
+     capabilities: [stream, tools, json_schema, vietnamese], price: {input: 0, output: 0}}
+  - {id: "qwen3:1.7b", provider: ollama, label: Qwen3 1.7B (local), tier: fast,
+     capabilities: [stream, tools, json_schema], price: {input: 0, output: 0}}

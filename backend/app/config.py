@@ -15,8 +15,9 @@ class Settings(BaseSettings):
     modules: list[str] = [
         "app.modules.system:SystemModule",
         "app.modules.secrets:SecretsModule",
+        "app.modules.llm:LLMModule",
     ]
-    models_file: Path = Path("config/models.yaml")
+    models_file: Path = Path(__file__).resolve().parent.parent / "config" / "models.yaml"
 
 
 @lru_cache

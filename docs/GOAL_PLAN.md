@@ -17,7 +17,7 @@ Studio sáng tác nhạc có AI cho rapper và ca sĩ: viết lời, flow, giai 
 1. Arkham đang ở trạng thái tốt và ổn định. Đó là nền móng đáng tái dùng, không cần đập đi.
 2. Nova Studio **không nên** nhét vào Arkham. Hai sản phẩm khác mục tiêu (điều tra và sáng tác nhạc), khác người dùng, khác yêu cầu bảo mật. Gộp lại sẽ làm hỏng cả hai kế hoạch.
 3. Hướng đi: **repo riêng**, khởi tạo bằng cách sao chép có chọn lọc phần nền từ Arkham (giai đoạn 0), rồi đi theo thứ tự giá trị: LLM → lời nhạc → nhạc ký hiệu → âm thanh → UI trình diễn → MCP.
-4. Arkham tạm dừng ở 1.2 (đã xong, chưa merge). Tiếp tục 1.3 khi bạn muốn.
+4. Arkham tạm dừng sau 1.2 (đã merge, CI xanh). Tiếp tục 1.3 khi bạn muốn.
 
 ## Quyết định & giả định
 
@@ -85,9 +85,9 @@ genres/          mỗi dòng nhạc = một GenreProfile (dữ liệu + strategy
 
 | # | Việc | Hoàn thành khi |
 |---|---|---|
-| 1.1 | Port `LLMProvider` (stream, tool call, JSON schema output) + adapter OpenAI-compatible | Chạy được với Ollama local và ít nhất 2 API (DeepSeek, Qwen) |
-| 1.2 | Adapter native Claude (Opus/Sonnet/Haiku 5.5) và Gemini | Stream + tool use + structured output qua cùng port |
-| 1.3 | Model registry YAML: tên, nhà cung cấp, năng lực, giá | Thêm model mới không sửa code |
+| 1.1 🟡 | Port `LLMProvider` (stream, tool call, JSON schema output) + adapter OpenAI-compatible | Chạy được với Ollama local và ít nhất 2 API (DeepSeek, Qwen) — *code + test giả lập xong; còn chạy thật (cần cài Ollama, khoá DeepSeek/Qwen)* |
+| 1.2 ✅ | Adapter native Claude (Opus/Sonnet/Haiku 5.5) và Gemini | Stream + tool use + structured output qua cùng port — *Claude qua SDK `anthropic`; Gemini qua endpoint OpenAI-compatible chính thức (SDK `google-genai` để dành cho Lyria ở 4.1)* |
+| 1.3 ✅ | Model registry YAML: tên, nhà cung cấp, năng lực, giá | Thêm model mới không sửa code |
 | 1.4 | Router theo tác vụ (gợi ý vần → model nhanh; viết cả bài → model mạnh) + fallback local khi mất mạng | Test router chọn đúng; rút mạng vẫn chạy bằng Ollama |
 | 1.5 | UI chọn model, stream token, đồng hồ token/chi phí | Đổi model giữa chừng không mất ngữ cảnh |
 

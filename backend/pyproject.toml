@@ -10,6 +10,7 @@ dependencies = [
     "keyring>=25.7.0",
     "pydantic-settings>=2.16.4",
     "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
     "uvicorn[standard]>=0.55.0",
 ]
 
@@ -49,4 +50,5 @@ dev = [
     "pytest-asyncio>=1.5.0",
     "ruff>=0.17.6",
     "types-jsonschema>=4.26.0.20261006",
+    "types-pyyaml>=6.0.12.20261122",
 ]

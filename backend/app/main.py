@@ -15,6 +15,8 @@ from app.core import Kernel
 def create_app(settings: Settings | None = None, kernel: Kernel | None = None) -> FastAPI:
     settings = settings or get_settings()
     kernel = kernel or Kernel.from_paths(settings.modules)
+    if not kernel.container.has(Settings):
+        kernel.container.register_instance(Settings, settings)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
