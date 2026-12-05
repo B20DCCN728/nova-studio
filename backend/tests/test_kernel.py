@@ -106,4 +106,4 @@ def test_load_module_errors(path: str, message: str) -> None:
 def test_app_lists_modules_from_settings() -> None:
     app = create_app(Settings(modules=["app.modules.system:SystemModule"]))
     with TestClient(app) as client:
-        assert client.get("/system/modules").json() == [{"name": "system", "requires": []}]
+        assert client.get("/api/v1/system/modules").json() == [{"name": "system", "requires": []}]

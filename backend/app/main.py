@@ -11,6 +11,8 @@ from app.api import health
 from app.config import Settings, get_settings
 from app.core import Kernel
 
+API_PREFIX = "/api/v1"
+
 
 def create_app(settings: Settings | None = None, kernel: Kernel | None = None) -> FastAPI:
     settings = settings or get_settings()
@@ -26,7 +28,7 @@ def create_app(settings: Settings | None = None, kernel: Kernel | None = None) -
         finally:
             await kernel.stop()
 
-    app = FastAPI(title="Nova Studio API", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="Nova Studio API", version=health.VERSION, lifespan=lifespan)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
@@ -48,10 +50,12 @@ def create_app(settings: Settings | None = None, kernel: Kernel | None = None) -
             content={"detail": jsonable_encoder(details)},
         )
 
+    # /health ở gốc cho kiểm tra sống; mọi API nằm dưới /api/v1 (frontend proxy một tiền tố).
     app.include_router(health.router)
+    app.include_router(health.router, prefix=API_PREFIX)
     for module in kernel.modules:
         for router in module.routers():
-            app.include_router(router)
+            app.include_router(router, prefix=API_PREFIX)
     return app
 
 

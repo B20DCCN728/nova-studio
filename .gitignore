@@ -13,3 +13,6 @@ data/
 *.wav
 *.mp3
 models/
+
+# Dữ liệu studio (upload, media, database)
+backend/storage/

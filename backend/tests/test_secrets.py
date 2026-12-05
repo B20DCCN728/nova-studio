@@ -33,17 +33,17 @@ def test_put_then_list_shows_configured_but_never_the_value(
 ) -> None:
     caplog.set_level(logging.DEBUG)
     with client_with(MemorySecretStore()) as client:
-        before = client.get("/secrets").json()
+        before = client.get("/api/v1/secrets").json()
         assert all(not s["configured"] for s in before)
-        assert client.put("/secrets/anthropic", json={"value": KEY}).status_code == 204
-        response = client.get("/secrets")
+        assert client.put("/api/v1/secrets/anthropic", json={"value": KEY}).status_code == 204
+        response = client.get("/api/v1/secrets")
         assert KEY not in response.text
         anthropic = next(s for s in response.json() if s["provider"] == "anthropic")
         assert anthropic == {"provider": "anthropic", "configured": True, "source": "memory"}
-        assert client.delete("/secrets/anthropic").status_code == 204
-        assert not next(s for s in client.get("/secrets").json() if s["provider"] == "anthropic")[
-            "configured"
-        ]
+        assert client.delete("/api/v1/secrets/anthropic").status_code == 204
+        assert not next(
+            s for s in client.get("/api/v1/secrets").json() if s["provider"] == "anthropic"
+        )["configured"]
     assert KEY not in caplog.text
 
 
@@ -53,7 +53,7 @@ def test_put_then_list_shows_configured_but_never_the_value(
 )
 def test_invalid_requests_are_422(provider: str, body: dict[str, str]) -> None:
     with client_with(MemorySecretStore()) as client:
-        response = client.put(f"/secrets/{provider}", json=body)
+        response = client.put(f"/api/v1/secrets/{provider}", json=body)
         assert response.status_code == 422
         assert KEY not in response.text
 
@@ -61,7 +61,7 @@ def test_invalid_requests_are_422(provider: str, body: dict[str, str]) -> None:
 def test_validation_error_does_not_echo_secret() -> None:
     too_long = "x" * 600
     with client_with(MemorySecretStore()) as client:
-        response = client.put("/secrets/openai", json={"value": too_long})
+        response = client.put("/api/v1/secrets/openai", json={"value": too_long})
         assert response.status_code == 422
         assert too_long not in response.text
 
@@ -118,7 +118,7 @@ def test_without_keychain_writes_fail_with_503(no_keychain: None) -> None:
     with pytest.raises(SecretStoreUnavailable):
         store.set("openai", KEY)
     with client_with(ChainedSecretStore(store, EnvSecretStore(environ={}, env_file=None))) as c:
-        response = c.put("/secrets/openai", json={"value": KEY})
+        response = c.put("/api/v1/secrets/openai", json={"value": KEY})
         assert response.status_code == 503
         assert ".env" in response.json()["detail"]
 

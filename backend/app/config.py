@@ -10,12 +10,13 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="NOVA_", env_file=".env", extra="ignore")
 
     environment: str = "development"
-    cors_origins: list[str] = ["http://localhost:5173"]
+    cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
     # Module bật, dạng "gói.mô_đun:Lớp"; kernel tự sắp thứ tự theo phụ thuộc. Xem app/core.
     modules: list[str] = [
         "app.modules.system:SystemModule",
         "app.modules.secrets:SecretsModule",
         "app.modules.llm:LLMModule",
+        "app.modules.studio:StudioModule",
     ]
     models_file: Path = Path(__file__).resolve().parent.parent / "config" / "models.yaml"
 

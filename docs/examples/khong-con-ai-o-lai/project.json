@@ -1,0 +1,10 @@
+{
+  "name": "Không còn ai ở lại",
+  "genre": "Melodic rap",
+  "status": "writing",
+  "bpm": 94,
+  "key": "F#",
+  "scale": "minor",
+  "progression": {"degrees": [1, 6, 3, 7], "quality": "extended", "bars_per_chord": 1},
+  "notes": "Half-time trap drums, Rhodes 9th chords, 808 on roots. See brief.md."
+}

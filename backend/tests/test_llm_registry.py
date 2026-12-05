@@ -101,18 +101,18 @@ def client_for(store: MemorySecretStore) -> TestClient:
 def test_models_endpoint_reports_availability() -> None:
     store = MemorySecretStore()
     with client_for(store) as client:
-        models = {m["id"]: m for m in client.get("/llm/models").json()}
+        models = {m["id"]: m for m in client.get("/api/v1/llm/models").json()}
         assert models["qwen3:4b"]["available"] and models["qwen3:4b"]["local"]
         assert not models["claude-haiku-5-5"]["available"]
         assert models["claude-haiku-5-5"]["price_output"] == 0.5
         store.set("anthropic", "sk-ant-0123456789")
-        assert client.get("/llm/models").json()[0]["available"]
+        assert client.get("/api/v1/llm/models").json()[0]["available"]
 
 
 def test_discover_models_errors() -> None:
     with client_for(MemorySecretStore()) as client:
-        assert client.get("/llm/providers/ghost/models").status_code == 404
-        response = client.get("/llm/providers/local/models")  # cổng 9 không có gì lắng nghe
+        assert client.get("/api/v1/llm/providers/ghost/models").status_code == 404
+        response = client.get("/api/v1/llm/providers/local/models")  # cổng 9 không có gì lắng nghe
         assert response.status_code == 502
 
 
@@ -120,4 +120,6 @@ def test_default_app_loads_shipped_registry(tmp_path: Path) -> None:
     from app.main import app
 
     with TestClient(app) as client:
-        assert len(client.get("/llm/models").json()) == len(ModelRegistry.load(SHIPPED).models)
+        assert len(client.get("/api/v1/llm/models").json()) == len(
+            ModelRegistry.load(SHIPPED).models
+        )

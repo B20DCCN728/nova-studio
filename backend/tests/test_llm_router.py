@@ -144,16 +144,16 @@ def test_complete_endpoint() -> None:
     )
     with TestClient(create_app(kernel=kernel)) as client:
         body = {"task": "full_song", "messages": [{"role": "user", "content": "viết bài"}]}
-        response = client.post("/llm/complete", json=body)
+        response = client.post("/api/v1/llm/complete", json=body)
         assert response.status_code == 200
         out = response.json()
         assert (out["provider"], out["model"], out["output_tokens"]) == ("cloud", "big", 2000)
         assert out["cost_usd"] == pytest.approx(0.055)
         pinned = client.post(
-            "/llm/complete", json={**body, "model": {"provider": "cloud", "id": "nope"}}
+            "/api/v1/llm/complete", json={**body, "model": {"provider": "cloud", "id": "nope"}}
         )
         assert pinned.status_code == 503
-        assert client.post("/llm/complete", json={**body, "task": "spam"}).status_code == 422
+        assert client.post("/api/v1/llm/complete", json={**body, "task": "spam"}).status_code == 422
 
 
 def parse_sse(text: str) -> list[tuple[str, dict[str, object]]]:
@@ -179,14 +179,16 @@ def test_stream_endpoint_reports_model_switch_and_usage() -> None:
     )
     with TestClient(create_app(kernel=kernel)) as client:
         body = {"task": "chat", "messages": [{"role": "user", "content": "chào"}]}
-        response = client.post("/llm/stream", json=body)
+        response = client.post("/api/v1/llm/stream", json=body)
         assert response.headers["content-type"].startswith("text/event-stream")
         events = parse_sse(response.text)
         assert events[0] == ("model", {"provider": "ollama", "model": "qwen3:4b"})
         assert events[1] == ("delta", {"text": "ollama "})
         assert events[-1][0] == "end" and events[-1][1]["cost_usd"] == 0
 
-        failing = client.post("/llm/stream", json={**body, "allow_fallback": False})
+        failing = client.post("/api/v1/llm/stream", json={**body, "allow_fallback": False})
         assert parse_sse(failing.text)[-1] == ("error", {"message": "down"})
-        ghost = client.post("/llm/stream", json={**body, "model": {"provider": "x", "id": "y"}})
+        ghost = client.post(
+            "/api/v1/llm/stream", json={**body, "model": {"provider": "x", "id": "y"}}
+        )
         assert ghost.status_code == 503

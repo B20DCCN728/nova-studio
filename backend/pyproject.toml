@@ -8,9 +8,17 @@ dependencies = [
     "httpx>=0.29.0",
     "jsonschema>=4.26.0",
     "keyring>=25.7.0",
+    "librosa>=0.10",
+    "numpy>=1.26",
+    "pillow>=10.4",
+    "pretty-midi>=0.2.10",
     "pydantic-settings>=2.16.4",
     "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.9",
     "pyyaml>=6.0.4",
+    "setuptools>=70",
+    "soundfile>=0.12",
+    "sqlalchemy>=2.0",
     "uvicorn[standard]>=0.55.0",
 ]
 
@@ -33,14 +41,31 @@ select = ["E", "F", "I", "UP", "B", "S", "SIM", "ASYNC"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S105", "S106"]
+# Code gộp từ Music AI Studio: giữ nguyên phong cách gốc (dòng dài, Depends() của FastAPI,
+# random cho motif nhạc, gọi ffmpeg bằng danh sách tham số cố định).
+"{engine,app/studio,tests/studio}/**" = ["E501", "B008", "E741", "S311", "S603", "B905"]
 
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["app", "tests"]
+files = ["app", "engine", "tests"]
 plugins = ["pydantic.mypy"]
 # Container dùng port trừu tượng (ABC) làm khoá: type[Port] là thiết kế, không phải lỗi.
 disable_error_code = ["type-abstract"]
+
+[[tool.mypy.overrides]]
+# Code gộp từ Music AI Studio: kiểm kiểu ở mức thường, chưa áp strict.
+module = ["engine.*", "app.studio.*", "tests.studio.*"]
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+disallow_untyped_calls = false
+disallow_any_generics = false
+warn_return_any = false
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["librosa.*", "pretty_midi.*", "soundfile.*", "scipy.*"]
+ignore_missing_imports = true
 
 [dependency-groups]
 dev = [
