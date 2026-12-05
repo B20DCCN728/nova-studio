@@ -75,11 +75,11 @@ genres/          mỗi dòng nhạc = một GenreProfile (dữ liệu + strategy
 
 | # | Việc | Hoàn thành khi |
 |---|---|---|
-| 0.1 | Repo `nova-studio`, monorepo `backend/ frontend/ worker/ docs/`, README | Cây thư mục và lệnh chạy |
-| 0.2 | Port design system từ Arkham + token glow (màu phát sáng, cường độ bloom, nhịp pulse) | Đổi theme đổi toàn bộ; contrast WCAG AA |
-| 0.3 | Lõi `core/`: `Module` ABC, `Container`, `EventBus`, `Registry`; nạp module từ cấu hình | Test: module đăng ký, khởi động, dừng đúng thứ tự; thiếu phụ thuộc báo lỗi rõ |
-| 0.4 | CI: ruff, mypy, pytest, eslint, tsc, vitest | Pipeline xanh |
-| 0.5 | Quản lý bí mật: API key lưu trong OS keychain (fallback `.env`), không bao giờ gửi về frontend | Test: API key không xuất hiện trong response/log |
+| 0.1 ✅ | Repo `nova-studio`, monorepo `backend/ frontend/ worker/ docs/`, README | Cây thư mục và lệnh chạy |
+| 0.2 ✅ | Port design system từ Arkham + token glow (màu phát sáng, cường độ bloom, nhịp pulse) | Đổi theme đổi toàn bộ; contrast WCAG AA |
+| 0.3 ✅ | Lõi `core/`: `Module` ABC, `Container`, `EventBus`, `Registry`; nạp module từ cấu hình | Test: module đăng ký, khởi động, dừng đúng thứ tự; thiếu phụ thuộc báo lỗi rõ |
+| 0.4 ✅ | CI: ruff, mypy, pytest, eslint, tsc, vitest | Pipeline xanh |
+| 0.5 ✅ | Quản lý bí mật: API key lưu trong OS keychain (fallback `.env`), không bao giờ gửi về frontend | Test: API key không xuất hiện trong response/log |
 
 ## Giai đoạn 1 — Lớp LLM đa nhà cung cấp (tuần 2)
 

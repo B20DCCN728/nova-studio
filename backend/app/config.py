@@ -12,7 +12,10 @@ class Settings(BaseSettings):
     environment: str = "development"
     cors_origins: list[str] = ["http://localhost:5173"]
     # Module bật, dạng "gói.mô_đun:Lớp"; kernel tự sắp thứ tự theo phụ thuộc. Xem app/core.
-    modules: list[str] = ["app.modules.system:SystemModule"]
+    modules: list[str] = [
+        "app.modules.system:SystemModule",
+        "app.modules.secrets:SecretsModule",
+    ]
     models_file: Path = Path("config/models.yaml")
 
 
