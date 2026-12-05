@@ -154,3 +154,39 @@ def test_complete_endpoint() -> None:
         )
         assert pinned.status_code == 503
         assert client.post("/llm/complete", json={**body, "task": "spam"}).status_code == 422
+
+
+def parse_sse(text: str) -> list[tuple[str, dict[str, object]]]:
+    import json
+
+    out = []
+    for block in text.strip().split("\n\n"):
+        lines = dict(line.split(": ", 1) for line in block.splitlines())
+        out.append((lines["event"], json.loads(lines["data"])))
+    return out
+
+
+def test_stream_endpoint_reports_model_switch_and_usage() -> None:
+    secrets = MemorySecretStore()
+    secrets.set("cloud", "sk-0123456789")
+    kernel = Kernel([SecretsModule(store=secrets), LLMModule(REGISTRY)])
+    kernel.container.resolve(LLMProviders).update(
+        {
+            "cloud": FakeProvider("cloud", fail=LLMUnavailable("down")),
+            "cheap": FakeProvider("cheap"),
+            "ollama": FakeProvider("ollama"),
+        }
+    )
+    with TestClient(create_app(kernel=kernel)) as client:
+        body = {"task": "chat", "messages": [{"role": "user", "content": "chào"}]}
+        response = client.post("/llm/stream", json=body)
+        assert response.headers["content-type"].startswith("text/event-stream")
+        events = parse_sse(response.text)
+        assert events[0] == ("model", {"provider": "ollama", "model": "qwen3:4b"})
+        assert events[1] == ("delta", {"text": "ollama "})
+        assert events[-1][0] == "end" and events[-1][1]["cost_usd"] == 0
+
+        failing = client.post("/llm/stream", json={**body, "allow_fallback": False})
+        assert parse_sse(failing.text)[-1] == ("error", {"message": "down"})
+        ghost = client.post("/llm/stream", json={**body, "model": {"provider": "x", "id": "y"}})
+        assert ghost.status_code == 503

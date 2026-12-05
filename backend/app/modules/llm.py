@@ -1,8 +1,11 @@
 """Module LLM: nạp model registry, dựng provider cho từng nhà cung cấp, API tra cứu model."""
 
+import json
+from collections.abc import AsyncIterator
 from typing import Annotated, Any
 
 from fastapi import APIRouter, HTTPException, status
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from app.config import Settings
@@ -19,6 +22,8 @@ from app.ports.llm import (
     LLMRateLimited,
     Message,
     Role,
+    StreamEnd,
+    TextDelta,
 )
 from app.ports.secrets import SecretStore
 
@@ -179,6 +184,52 @@ class LLMModule(Module):
                 output_tokens=usage.output_tokens,
                 cost_usd=routed.cost,
                 stop_reason=routed.completion.stop_reason,
+            )
+
+        @router.post("/stream")
+        async def stream(body: CompleteIn, llm: Router) -> StreamingResponse:
+            """SSE: `model` (đổi khi fallback), `delta`, `end`, `error`."""
+            request = CompletionRequest(
+                model="",
+                messages=tuple(Message(m.role, m.content) for m in body.messages),
+                max_tokens=body.max_tokens,
+            )
+            pinned = ModelRef(body.model.provider, body.model.id) if body.model else None
+            try:  # lỗi chọn model báo ngay bằng mã HTTP, trước khi mở stream
+                llm.candidates(body.task, pinned=pinned)
+            except LLMError as error:
+                raise http_error(error) from None
+
+            def sse(event: str, data: dict[str, Any]) -> str:
+                return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+
+            async def events() -> AsyncIterator[str]:
+                current = None
+                try:
+                    async for model, event in llm.stream(
+                        body.task, request, pinned=pinned, allow_fallback=body.allow_fallback
+                    ):
+                        if model is not current:
+                            current = model
+                            yield sse("model", {"provider": model.provider, "model": model.id})
+                        if isinstance(event, TextDelta):
+                            yield sse("delta", {"text": event.text})
+                        elif isinstance(event, StreamEnd):
+                            usage = event.usage
+                            yield sse(
+                                "end",
+                                {
+                                    "input_tokens": usage.input_tokens,
+                                    "output_tokens": usage.output_tokens,
+                                    "cost_usd": model.cost(usage.input_tokens, usage.output_tokens),
+                                    "stop_reason": event.stop_reason,
+                                },
+                            )
+                except LLMError as error:
+                    yield sse("error", {"message": str(error)})
+
+            return StreamingResponse(
+                events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"}
             )
 
         return [router]

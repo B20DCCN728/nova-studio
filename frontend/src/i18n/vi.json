@@ -30,7 +30,7 @@
   },
   "studio": {
     "title": "Studio",
-    "soon": "Studio viết lời có ở giai đoạn 2; nhạc ký hiệu ở giai đoạn 3."
+    "soon": "Trợ lý LLM đã sẵn sàng. Studio viết lời có ở giai đoạn 2; nhạc ký hiệu ở giai đoạn 3."
   },
   "genre": {
     "hiphop": "Hip-hop / Trap",
@@ -68,5 +68,24 @@
       "models": "Kết nối các model AI",
       "studio": "Mở studio"
     }
+  },
+  "assistant": {
+    "model": "Model",
+    "auto": "Tự động (theo tác vụ)",
+    "noKey": "chưa có khoá",
+    "task": "Tác vụ",
+    "tasks": {
+      "chat": "Trò chuyện",
+      "rhyme": "Gợi ý vần",
+      "line": "Viết câu",
+      "full_song": "Viết cả bài"
+    },
+    "meter": "Token và chi phí phiên này",
+    "tokens": "{{input}} vào / {{output}} ra",
+    "modelsError": "Không tải được danh sách model. Máy chủ có đang chạy?",
+    "prompt": "Tin nhắn",
+    "placeholder": "Hỏi về vần, flow, ý tưởng bài hát… (Ctrl+Enter để gửi)",
+    "send": "Gửi",
+    "stop": "Dừng"
   }
 }

@@ -30,7 +30,7 @@
   },
   "studio": {
     "title": "Studio",
-    "soon": "The lyrics studio arrives in phase 2; symbolic music in phase 3."
+    "soon": "The LLM assistant is ready. The lyrics studio arrives in phase 2; symbolic music in phase 3."
   },
   "genre": {
     "hiphop": "Hip-hop / Trap",
@@ -68,5 +68,24 @@
       "models": "Connecting AI models",
       "studio": "Opening studio"
     }
+  },
+  "assistant": {
+    "model": "Model",
+    "auto": "Auto (by task)",
+    "noKey": "no key",
+    "task": "Task",
+    "tasks": {
+      "chat": "Chat",
+      "rhyme": "Rhyme ideas",
+      "line": "Write a line",
+      "full_song": "Write a full song"
+    },
+    "meter": "Session tokens and cost",
+    "tokens": "{{input}} in / {{output}} out",
+    "modelsError": "Could not load models. Is the server running?",
+    "prompt": "Message",
+    "placeholder": "Ask about rhymes, flow, song ideas… (Ctrl+Enter to send)",
+    "send": "Send",
+    "stop": "Stop"
   }
 }
