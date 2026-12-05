@@ -3,6 +3,7 @@
 Everything here is deterministic and dependency-free so it can be unit tested
 and reused by the MIDI, melody and API layers.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -11,8 +12,15 @@ NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 FLAT_NAMES = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"]
 
 _ENHARMONIC = {
-    "CB": 11, "B#": 0, "E#": 5, "FB": 4,
-    "DB": 1, "EB": 3, "GB": 6, "AB": 8, "BB": 10,
+    "CB": 11,
+    "B#": 0,
+    "E#": 5,
+    "FB": 4,
+    "DB": 1,
+    "EB": 3,
+    "GB": 6,
+    "AB": 8,
+    "BB": 10,
 }
 
 SCALES: dict[str, list[int]] = {
@@ -29,10 +37,23 @@ SCALES: dict[str, list[int]] = {
 
 QUALITIES = ("triad", "seventh", "extended")
 
-_TRIAD_NAMES: dict[tuple[int, ...], str] = {(4, 7): "", (3, 7): "m", (3, 6): "dim", (4, 8): "aug", (2, 7): "sus2", (5, 7): "sus4"}
+_TRIAD_NAMES: dict[tuple[int, ...], str] = {
+    (4, 7): "",
+    (3, 7): "m",
+    (3, 6): "dim",
+    (4, 8): "aug",
+    (2, 7): "sus2",
+    (5, 7): "sus4",
+}
 _SEVENTH_NAMES: dict[tuple[int, ...], str] = {
-    (4, 7, 11): "maj7", (4, 7, 10): "7", (3, 7, 10): "m7", (3, 6, 10): "m7b5",
-    (3, 6, 9): "dim7", (3, 7, 11): "mMaj7", (4, 8, 11): "maj7#5", (4, 8, 10): "7#5",
+    (4, 7, 11): "maj7",
+    (4, 7, 10): "7",
+    (3, 7, 10): "m7",
+    (3, 6, 10): "m7b5",
+    (3, 6, 9): "dim7",
+    (3, 7, 11): "mMaj7",
+    (4, 8, 11): "maj7#5",
+    (4, 8, 10): "7#5",
 }
 _ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII"]
 
@@ -58,8 +79,15 @@ def parse_note(name: str) -> int:
 
 
 _MODE_OFFSET = {
-    "major": 0, "dorian": 2, "phrygian": 4, "lydian": 5, "mixolydian": 7,
-    "minor": 9, "harmonic_minor": 9, "melodic_minor": 9, "locrian": 11,
+    "major": 0,
+    "dorian": 2,
+    "phrygian": 4,
+    "lydian": 5,
+    "mixolydian": 7,
+    "minor": 9,
+    "harmonic_minor": 9,
+    "melodic_minor": 9,
+    "locrian": 11,
 }
 _FLAT_MAJOR_TONICS = {5, 10, 3, 8, 1, 6}  # F Bb Eb Ab Db Gb
 
@@ -110,7 +138,11 @@ def scale_notes(key: str, scale: str = "major") -> list[str]:
 def chord_symbol(root_pc: int, intervals: tuple[int, ...], flats: bool = False) -> str:
     """Name a chord from its root pitch class and the intervals above the root."""
     root = pc_name(root_pc, flats)
-    base = tuple(i % 12 for i in intervals[:3]) if len(intervals) >= 3 else tuple(i % 12 for i in intervals[:2])
+    base = (
+        tuple(i % 12 for i in intervals[:3])
+        if len(intervals) >= 3
+        else tuple(i % 12 for i in intervals[:2])
+    )
     if len(intervals) >= 3 and base in _SEVENTH_NAMES:
         name = root + _SEVENTH_NAMES[base]
     elif tuple(i % 12 for i in intervals[:2]) in _TRIAD_NAMES:
@@ -122,7 +154,7 @@ def chord_symbol(root_pc: int, intervals: tuple[int, ...], flats: bool = False) 
     if len(intervals) >= 4:
         ninth = intervals[3] % 12
         nine_names = {"maj7": "maj9", "m7": "m9", "7": "9", "mMaj7": "mMaj9", "m7b5": "m9b5"}
-        quality = name[len(root):]
+        quality = name[len(root) :]
         if ninth == 2 and quality in nine_names:
             name = root + nine_names[quality]
         else:
@@ -169,7 +201,9 @@ class Chord:
         }
 
 
-def build_chord(key: str, scale: str, degree: int, quality: str = "triad", octave: int = 4) -> Chord:
+def build_chord(
+    key: str, scale: str, degree: int, quality: str = "triad", octave: int = 4
+) -> Chord:
     """Stack diatonic thirds on a scale degree (1-7)."""
     if quality not in QUALITIES:
         raise ValueError(f"quality must be one of {QUALITIES}")

@@ -40,8 +40,12 @@ class Settings(BaseSettings):
     def resolved_database_url(self) -> str:
         url = self.database_url
         # Đường dẫn sqlite tương đối tính từ thư mục backend, không phụ thuộc thư mục chạy lệnh.
-        if url.startswith("sqlite:///") and not url.startswith("sqlite:////") and url[10:12] != ":/":
-            rel = url[len("sqlite:///"):]
+        if (
+            url.startswith("sqlite:///")
+            and not url.startswith("sqlite:////")
+            and url[10:12] != ":/"
+        ):
+            rel = url[len("sqlite:///") :]
             if rel.startswith("./") or not Path(rel).is_absolute():
                 return f"sqlite:///{(ROOT / rel).resolve().as_posix()}"
         return url

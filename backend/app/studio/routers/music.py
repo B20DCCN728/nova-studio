@@ -39,11 +39,17 @@ def preview_progression(body: ProgressionRequest):
 def export_midi(body: ProgressionRequest):
     try:
         chords = build_progression(body.key, body.scale, body.degrees, body.quality)
-        pm = progression_to_midi(chords, bpm=body.bpm, bars_per_chord=body.bars_per_chord, include_bass=body.include_bass)
+        pm = progression_to_midi(
+            chords, bpm=body.bpm, bars_per_chord=body.bars_per_chord, include_bass=body.include_bass
+        )
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
     filename = _safe_name("progression", body.key, body.scale, int(body.bpm)) + ".mid"
-    return Response(midi_bytes(pm), media_type="audio/midi", headers={"Content-Disposition": f'attachment; filename="{filename}"'})
+    return Response(
+        midi_bytes(pm),
+        media_type="audio/midi",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
 
 
 @router.post("/motif")
@@ -51,7 +57,16 @@ def motif(body: MotifRequest):
     if body.high - body.low < 7:
         raise HTTPException(422, "high must be at least 7 semitones above low")
     try:
-        result = generate_motif(body.key, body.scale, body.degrees, body.bars_per_chord, body.density, body.low, body.high, body.seed)
+        result = generate_motif(
+            body.key,
+            body.scale,
+            body.degrees,
+            body.bars_per_chord,
+            body.density,
+            body.low,
+            body.high,
+            body.seed,
+        )
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
     if body.format == "midi":

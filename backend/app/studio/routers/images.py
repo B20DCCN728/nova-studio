@@ -1,4 +1,5 @@
 """Image assets (covers, artist photos, backgrounds) with mandatory credit + license."""
+
 from __future__ import annotations
 
 import re
@@ -38,7 +39,9 @@ def _get(db: Session, image_id: str) -> ImageAsset:
 
 
 @router.get("", response_model=list[ImageOut])
-def list_images(project_id: int | None = None, kind: ImageKind | None = None, db: Session = Depends(get_db)):
+def list_images(
+    project_id: int | None = None, kind: ImageKind | None = None, db: Session = Depends(get_db)
+):
     q = select(ImageAsset).order_by(ImageAsset.created_at.desc())
     if project_id is not None:
         q = q.where(ImageAsset.project_id == project_id)
@@ -76,9 +79,16 @@ async def upload_image(
         shutil.rmtree(d, ignore_errors=True)
         raise HTTPException(422, f"Could not read image ({exc.__class__.__name__})") from exc
     img = ImageAsset(
-        id=image_id, project_id=project_id, kind=kind, original_filename=(file.filename or "image")[:300],
-        width=meta["width"], height=meta["height"], palette=meta["palette"],
-        credit=credit.strip(), license=license, source_url=source_url,
+        id=image_id,
+        project_id=project_id,
+        kind=kind,
+        original_filename=(file.filename or "image")[:300],
+        width=meta["width"],
+        height=meta["height"],
+        palette=meta["palette"],
+        credit=credit.strip(),
+        license=license,
+        source_url=source_url,
     )
     db.add(img)
     db.commit()
@@ -98,7 +108,9 @@ def image_file(image_id: str, size: str):
     f = image_dir(image_id) / f"{size}.webp"
     if not f.is_file():
         raise HTTPException(404, "Image not found")
-    return FileResponse(f, media_type="image/webp", headers={"Cache-Control": "public, max-age=31536000, immutable"})
+    return FileResponse(
+        f, media_type="image/webp", headers={"Cache-Control": "public, max-age=31536000, immutable"}
+    )
 
 
 @router.patch("/{image_id}", response_model=ImageOut)

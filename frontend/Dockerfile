@@ -1,14 +1,13 @@
+# Build context: ./apps (so the shared music-lab package is available)
 FROM node:22-alpine AS build
-RUN corepack enable
-WORKDIR /app
-COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile
-COPY . .
-ARG VITE_API_URL=http://localhost:8000
-ARG VITE_OIDC_AUTHORITY=http://localhost:8080/realms/arkham
-ENV VITE_API_URL=$VITE_API_URL VITE_OIDC_AUTHORITY=$VITE_OIDC_AUTHORITY
-RUN pnpm build
+WORKDIR /src
+COPY music-lab ./music-lab
+COPY dashboard/package.json dashboard/package-lock.json ./dashboard/
+RUN cd dashboard && npm ci
+COPY dashboard ./dashboard
+RUN cd dashboard && npm run build
 
 FROM nginx:1.27-alpine
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /app/dist /usr/share/nginx/html
+COPY dashboard/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /src/dashboard/dist /usr/share/nginx/html
+EXPOSE 80

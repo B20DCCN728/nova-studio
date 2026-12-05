@@ -25,9 +25,13 @@ class Project(Base):
     scale: Mapped[str | None] = mapped_column(String(32))
     lyrics: Mapped[str | None] = mapped_column(Text)
     notes: Mapped[str | None] = mapped_column(Text)
-    data: Mapped[dict | None] = mapped_column(JSON, default=dict)  # progressions, analysis snapshots, file ids
+    data: Mapped[dict | None] = mapped_column(
+        JSON, default=dict
+    )  # progressions, analysis snapshots, file ids
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now, onupdate=_now
+    )
 
 
 class Track(Base):
@@ -39,19 +43,27 @@ class Track(Base):
     project_id: Mapped[int | None] = mapped_column(Integer, index=True)
     title: Mapped[str] = mapped_column(String(200))
     artist: Mapped[str | None] = mapped_column(String(200))
-    kind: Mapped[str] = mapped_column(String(32), default="demo")  # demo | bounce | reference | stem | vocal
+    kind: Mapped[str] = mapped_column(
+        String(32), default="demo"
+    )  # demo | bounce | reference | stem | vocal
     original_filename: Mapped[str] = mapped_column(String(300))
     original_ext: Mapped[str] = mapped_column(String(8))
     size_bytes: Mapped[int] = mapped_column(Integer, default=0)
     duration_seconds: Mapped[float | None] = mapped_column(Float)
-    status: Mapped[str] = mapped_column(String(16), default="processing")  # processing | ready | error
+    status: Mapped[str] = mapped_column(
+        String(16), default="processing"
+    )  # processing | ready | error
     error: Mapped[str | None] = mapped_column(Text)
     formats: Mapped[dict | None] = mapped_column(JSON, default=dict)  # {"opus": bool, "aac": bool}
-    hls_status: Mapped[str] = mapped_column(String(16), default="none")  # none | processing | ready | error
+    hls_status: Mapped[str] = mapped_column(
+        String(16), default="none"
+    )  # none | processing | ready | error
     analysis: Mapped[dict | None] = mapped_column(JSON)
     cover_image_id: Mapped[str | None] = mapped_column(String(32))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now, onupdate=_now
+    )
 
 
 class ImageAsset(Base):

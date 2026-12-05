@@ -5,6 +5,7 @@ orthography. Rhyme tails strip the initial consonant and tone mark of the final
 syllable (vần), so "mình" / "tình" / "linh" share the tail "inh". This is an
 orthographic heuristic, not a phonetic or literary judgement.
 """
+
 from __future__ import annotations
 
 import re
@@ -14,15 +15,51 @@ from typing import Any
 
 # Combining marks for the five Vietnamese tones (grave, acute, tilde, hook, dot below)
 TONE_MARKS = {
-    "̀": "huyền", "́": "sắc", "̃": "ngã", "̉": "hỏi", "̣": "nặng",
+    "̀": "huyền",
+    "́": "sắc",
+    "̃": "ngã",
+    "̉": "hỏi",
+    "̣": "nặng",
 }
 BANG_TONES = {"ngang", "huyền"}  # level tones; the rest are "trắc" (oblique)
 
 # Longest first so "ngh" wins over "ng" and "n".
 INITIALS = sorted(
-    ["ngh", "ng", "nh", "ch", "gh", "gi", "kh", "ph", "th", "tr", "qu",
-     "b", "c", "d", "đ", "g", "h", "k", "l", "m", "n", "p", "r", "s", "t", "v", "x", "f", "j", "w", "z"],
-    key=len, reverse=True,
+    [
+        "ngh",
+        "ng",
+        "nh",
+        "ch",
+        "gh",
+        "gi",
+        "kh",
+        "ph",
+        "th",
+        "tr",
+        "qu",
+        "b",
+        "c",
+        "d",
+        "đ",
+        "g",
+        "h",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "r",
+        "s",
+        "t",
+        "v",
+        "x",
+        "f",
+        "j",
+        "w",
+        "z",
+    ],
+    key=len,
+    reverse=True,
 )
 VOWELS = set("aăâeêioôơuưy")
 
@@ -61,7 +98,7 @@ def rhyme_tail(syllable: str) -> str:
         return ""
     for ini in INITIALS:
         if s.startswith(ini) and len(s) > len(ini):
-            rest = s[len(ini):]
+            rest = s[len(ini) :]
             # "gi" + consonant (e.g. "gìn") keeps the i as the vowel; "qu" is treated as an initial.
             if ini == "gi" and rest[0] not in VOWELS:
                 return s[1:]
@@ -129,33 +166,47 @@ def analyze_lyrics(text: str, deviation_threshold: float = 0.35) -> dict:
             l["deviation"] = round((l["syllables"] - mean) / mean, 3) if mean else 0.0
             l["flag"] = abs(l["deviation"]) > deviation_threshold
         tails_in_section = [l["rhyme_tail"] for l in lines_out if l["rhyme_tail"]]
-        rhymed = sum(1 for i, t in enumerate(tails_in_section) if t in tails_in_section[:i] + tails_in_section[i + 1:])
-        sections.append({
-            "name": sec["name"],
-            "line_count": len(lines_out),
-            "syllables_total": sum(counts),
-            "syllables_mean": round(mean, 2),
-            "syllables_min": min(counts) if counts else 0,
-            "syllables_max": max(counts) if counts else 0,
-            "rhyme_density": round(rhymed / len(tails_in_section), 3) if tails_in_section else 0.0,
-            "lines": lines_out,
-        })
+        rhymed = sum(
+            1
+            for i, t in enumerate(tails_in_section)
+            if t in tails_in_section[:i] + tails_in_section[i + 1 :]
+        )
+        sections.append(
+            {
+                "name": sec["name"],
+                "line_count": len(lines_out),
+                "syllables_total": sum(counts),
+                "syllables_mean": round(mean, 2),
+                "syllables_min": min(counts) if counts else 0,
+                "syllables_max": max(counts) if counts else 0,
+                "rhyme_density": round(rhymed / len(tails_in_section), 3)
+                if tails_in_section
+                else 0.0,
+                "lines": lines_out,
+            }
+        )
 
     syl = [l["syllables"] for l in all_lines]
     hints = []
     for l in all_lines:
         if l["flag"]:
             direction = "longer" if l["deviation"] > 0 else "shorter"
-            hints.append(f"Line {l['index'] + 1} is {abs(l['deviation']) * 100:.0f}% {direction} than its section average ({l['syllables']} syllables).")
+            hints.append(
+                f"Line {l['index'] + 1} is {abs(l['deviation']) * 100:.0f}% {direction} than its section average ({l['syllables']} syllables)."
+            )
     repeated = {w: idx for w, idx in ending_counts.items() if len(idx) >= 2}
     for w, idx in sorted(repeated.items(), key=lambda kv: -len(kv[1]))[:5]:
         if len(idx) >= 3:
-            hints.append(f"The word '{w}' ends {len(idx)} lines; intentional hooks are fine, otherwise vary it.")
+            hints.append(
+                f"The word '{w}' ends {len(idx)} lines; intentional hooks are fine, otherwise vary it."
+            )
     tones = [l["tone_class"] for l in all_lines if l["tone_class"]]
     if tones and len(tones) >= 4:
         share = tones.count("bằng") / len(tones)
         if share > 0.85 or share < 0.15:
-            hints.append("Line endings are almost all the same tone class (bằng/trắc); mixing them adds melodic contrast.")
+            hints.append(
+                "Line endings are almost all the same tone class (bằng/trắc); mixing them adds melodic contrast."
+            )
 
     return {
         "summary": {
@@ -168,10 +219,14 @@ def analyze_lyrics(text: str, deviation_threshold: float = 0.35) -> dict:
             "unique_endings": len(ending_counts),
         },
         "sections": sections,
-        "repeated_endings": [{"word": w, "lines": [i + 1 for i in idx]} for w, idx in sorted(repeated.items(), key=lambda kv: -len(kv[1]))],
+        "repeated_endings": [
+            {"word": w, "lines": [i + 1 for i in idx]}
+            for w, idx in sorted(repeated.items(), key=lambda kv: -len(kv[1]))
+        ],
         "rhyme_groups": [
             {"tail": t, "lines": [i + 1 for i in idx]}
-            for t, idx in sorted(tail_groups.items(), key=lambda kv: (-len(kv[1]), kv[0])) if len(idx) >= 2
+            for t, idx in sorted(tail_groups.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+            if len(idx) >= 2
         ],
         "hints": hints,
         "method": "whitespace syllable count + orthographic rhyme tail (initial consonant and tone removed)",

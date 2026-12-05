@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="NOVA_", env_file=".env", extra="ignore")
 
     environment: str = "development"
-    cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+    cors_origins: list[str] = ["http://localhost:5180", "http://127.0.0.1:5180"]
     # Module bật, dạng "gói.mô_đun:Lớp"; kernel tự sắp thứ tự theo phụ thuộc. Xem app/core.
     modules: list[str] = [
         "app.modules.system:SystemModule",

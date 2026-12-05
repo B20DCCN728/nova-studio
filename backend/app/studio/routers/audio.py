@@ -16,7 +16,9 @@ router = APIRouter(prefix="/audio", tags=["audio"])
 async def analyze_audio(
     file: UploadFile = File(...),
     waveform_points: int = Query(800, ge=16, le=4000),
-    keep: bool = Query(True, description="Keep the upload in storage so it can be downloaded later"),
+    keep: bool = Query(
+        True, description="Keep the upload in storage so it can be downloaded later"
+    ),
 ):
     file_id, path, size = await save_upload(file)
     try:
@@ -25,7 +27,9 @@ async def analyze_audio(
         )
     except Exception as exc:  # decoding errors from soundfile/audioread
         path.unlink(missing_ok=True)
-        raise HTTPException(422, f"Could not decode audio ({exc.__class__.__name__}). Try WAV, or install FFmpeg.") from exc
+        raise HTTPException(
+            422, f"Could not decode audio ({exc.__class__.__name__}). Try WAV, or install FFmpeg."
+        ) from exc
     if not keep:
         path.unlink(missing_ok=True)
     return {

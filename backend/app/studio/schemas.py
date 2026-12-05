@@ -7,7 +7,17 @@ from pydantic import AfterValidator, BaseModel, ConfigDict, Field, field_validat
 
 from engine.harmony_engine.theory import SCALES, parse_note
 
-ScaleName = Literal["major", "minor", "harmonic_minor", "melodic_minor", "dorian", "phrygian", "lydian", "mixolydian", "locrian"]
+ScaleName = Literal[
+    "major",
+    "minor",
+    "harmonic_minor",
+    "melodic_minor",
+    "dorian",
+    "phrygian",
+    "lydian",
+    "mixolydian",
+    "locrian",
+]
 Quality = Literal["triad", "seventh", "extended"]
 Status = Literal["idea", "writing", "recording", "mixing", "mastering", "released", "archived"]
 
@@ -106,7 +116,16 @@ class AgentRunRequest(BaseModel):
 TrackKind = Literal["demo", "bounce", "reference", "stem", "vocal"]
 ImageKind = Literal["cover", "artist", "background"]
 LicenseName = Literal[
-    "own-work", "commissioned", "cc0", "cc-by", "cc-by-sa", "unsplash", "pexels", "purchased-stock", "ai-generated", "other",
+    "own-work",
+    "commissioned",
+    "cc0",
+    "cc-by",
+    "cc-by-sa",
+    "unsplash",
+    "pexels",
+    "purchased-stock",
+    "ai-generated",
+    "other",
 ]
 
 

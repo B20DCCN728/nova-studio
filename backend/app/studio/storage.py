@@ -18,7 +18,10 @@ async def save_upload(file: UploadFile) -> tuple[str, Path, int]:
     name = file.filename or ""
     ext = Path(name).suffix.lower()
     if ext not in ALLOWED_EXT:
-        raise HTTPException(415, f"Unsupported file type {ext or '(none)'}; allowed: {', '.join(sorted(ALLOWED_EXT))}")
+        raise HTTPException(
+            415,
+            f"Unsupported file type {ext or '(none)'}; allowed: {', '.join(sorted(ALLOWED_EXT))}",
+        )
     settings.uploads_path.mkdir(parents=True, exist_ok=True)
     file_id = f"{uuid.uuid4().hex}{ext}"
     dest = settings.uploads_path / file_id

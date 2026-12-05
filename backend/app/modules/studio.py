@@ -20,6 +20,4 @@ class StudioModule(Module):
         init_engine()
 
     def routers(self) -> list[APIRouter]:
-        return [
-            r.router for r in (projects, tracks, images, audio, music, vocal, lyrics, agents)
-        ]
+        return [r.router for r in (projects, tracks, images, audio, music, vocal, lyrics, agents)]

@@ -3,6 +3,7 @@
 Produces WebP renditions and a small colour palette so the UI can tint headers
 and backgrounds from the artwork, the way modern music players do.
 """
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -31,7 +32,7 @@ def palette(img, colors: int = 5) -> dict:
     counts = sorted(q.getcolors() or [], reverse=True)
     swatches = []
     for count, idx in counts:
-        rgb = tuple(pal[idx * 3: idx * 3 + 3])
+        rgb = tuple(pal[idx * 3 : idx * 3 + 3])
         swatches.append((count, rgb))
     usable = [s for s in swatches if 0.06 < _luma(s[1]) < 0.94] or swatches
 
@@ -58,7 +59,9 @@ def process_image(src: Path, out_dir: Path) -> dict:
         probe.verify()
     with Image.open(src) as opened:
         oriented = ImageOps.exif_transpose(opened)
-        has_alpha = oriented.mode in ("RGBA", "LA") or (oriented.mode == "P" and "transparency" in oriented.info)
+        has_alpha = oriented.mode in ("RGBA", "LA") or (
+            oriented.mode == "P" and "transparency" in oriented.info
+        )
         im = oriented.convert("RGBA" if has_alpha else "RGB")
         out_dir.mkdir(parents=True, exist_ok=True)
         for name, edge in SIZES.items():

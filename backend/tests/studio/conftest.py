@@ -50,7 +50,7 @@ def make_wav(seconds=4.0, sr=22050, freqs=(220.0, 277.18, 329.63), click_every=0
         for k in np.arange(0, seconds, click_every):
             i = int(k * sr)
             n = min(400, len(y) - i)
-            y[i:i + n] += 0.6 * np.exp(-np.arange(n) / 50)
+            y[i : i + n] += 0.6 * np.exp(-np.arange(n) / 50)
     buf = io.BytesIO()
     sf.write(buf, (y / max(1.0, np.abs(y).max())).astype(np.float32), sr, format="WAV")
     return buf.getvalue()

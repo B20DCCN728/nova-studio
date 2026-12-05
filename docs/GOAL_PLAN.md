@@ -91,6 +91,18 @@ genres/          mỗi dòng nhạc = một GenreProfile (dữ liệu + strategy
 | 1.4 ✅ | Router theo tác vụ (gợi ý vần → model nhanh; viết cả bài → model mạnh) + fallback local khi mất mạng | Test router chọn đúng; rút mạng vẫn chạy bằng Ollama |
 | 1.5 ✅ | UI chọn model, stream token, đồng hồ token/chi phí | Đổi model giữa chừng không mất ngữ cảnh |
 
+## Gộp Music AI Studio (2026-12-05) ✅
+
+Theo yêu cầu, dự án Music AI Studio (đã có sẵn) được gộp vào Nova thành một ứng dụng:
+
+| # | Việc | Kết quả |
+|---|---|---|
+| M.1 ✅ | Backend: `engine/` (phân tích audio librosa, hợp âm/MIDI, motif, pitch giọng, lời tiếng Việt, Opus/AAC/HLS, ảnh) + `StudioModule` (dự án, track, ảnh, audio, music, vocal, lyrics, agents); mọi API dưới `/api/v1` | 120 test backend xanh; sửa lỗi HLS trên Windows |
+| M.2 ✅ | Agent của Music AI Studio chạy qua router LLM đa nhà cung cấp (thay client chỉ-OpenAI) | Agent producer trả lời thật qua Ollama local |
+| M.3 ✅ | Frontend: dashboard Music AI Studio làm giao diện chính (Library, Projects, Analyze, Harmony & MIDI, Vocal, Lyrics, Agents, player, 4 theme) + trang Nova: **Beat Studio** (máy beat, visualizer, lời theo ô nhịp, trợ lý AI lưu vào dự án) và **Models & khoá API** | 16 test frontend, chụp màn hình kiểm tra |
+
+Đã có sẵn nhờ gộp (một phần các việc sau): 2.1 đếm âm tiết/vần tiếng Việt, 3.1/3.4 hợp âm → MIDI, 4.4 pitch giọng (offline), 5.1 waveform + HLS.
+
 ## Giai đoạn 2 — Lời nhạc (tuần 3–4)
 
 | # | Việc | Hoàn thành khi |

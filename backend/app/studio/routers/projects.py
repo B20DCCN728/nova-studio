@@ -14,7 +14,9 @@ router = APIRouter(prefix="/projects", tags=["projects"])
 @router.get("", response_model=list[ProjectOut])
 def list_projects(db: Session = Depends(get_db), limit: int = 100, offset: int = 0):
     limit = max(1, min(limit, 500))
-    rows = db.scalars(select(Project).order_by(Project.updated_at.desc()).offset(max(0, offset)).limit(limit))
+    rows = db.scalars(
+        select(Project).order_by(Project.updated_at.desc()).offset(max(0, offset)).limit(limit)
+    )
     return list(rows)
 
 

@@ -30,6 +30,7 @@ def init_engine(url: str | None = None):
     _engine = create_engine(url, **kwargs)
     _SessionLocal = sessionmaker(bind=_engine, autoflush=False, expire_on_commit=False)
     from . import models  # noqa: F401  (register tables)
+
     Base.metadata.create_all(_engine)
     return _engine
 

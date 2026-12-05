@@ -3,6 +3,7 @@
 Levels are simple sample-domain measurements (dBFS). They are not LUFS / EBU R128
 loudness and must not be used as a mastering target.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -39,7 +40,7 @@ def waveform_peaks(y: np.ndarray, points: int = 800) -> dict:
     edges = np.linspace(0, y.size, n + 1, dtype=int)
     mins, maxs = [], []
     for a, b in zip(edges[:-1], edges[1:]):
-        seg = y[a:max(b, a + 1)]
+        seg = y[a : max(b, a + 1)]
         mins.append(round(float(seg.min()), 4))
         maxs.append(round(float(seg.max()), 4))
     return {"points": n, "min": mins, "max": maxs}

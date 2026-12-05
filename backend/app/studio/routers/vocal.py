@@ -23,10 +23,20 @@ async def track_pitch(
         if name_to_midi(fmax) - name_to_midi(fmin) < 12:
             raise ValueError("range too small")
     except ValueError as exc:
-        raise HTTPException(422, "fmin/fmax must be note names like C2 and C6, at least an octave apart") from exc
+        raise HTTPException(
+            422, "fmin/fmax must be note names like C2 and C6, at least an octave apart"
+        ) from exc
     file_id, path, size = await save_upload(file)
     try:
-        result = await run_in_threadpool(track_pitch_file, path, max_seconds, 22050, fmin_note=fmin, fmax_note=fmax, max_points=max_points)
+        result = await run_in_threadpool(
+            track_pitch_file,
+            path,
+            max_seconds,
+            22050,
+            fmin_note=fmin,
+            fmax_note=fmax,
+            max_points=max_points,
+        )
     except Exception as exc:
         raise HTTPException(422, f"Could not analyse audio ({exc.__class__.__name__}).") from exc
     finally:

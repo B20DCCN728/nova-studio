@@ -1,4 +1,5 @@
 """MIDI composition/export built on pretty_midi."""
+
 from __future__ import annotations
 
 import io
@@ -42,11 +43,18 @@ def progression_to_midi(
     for chord in chords:
         upper, root = chord.notes[1:], chord.notes[0]
         for n in upper:
-            keys.notes.append(pretty_midi.Note(velocity=velocity, pitch=int(n), start=t, end=t + chord_len * 0.98))
+            keys.notes.append(
+                pretty_midi.Note(velocity=velocity, pitch=int(n), start=t, end=t + chord_len * 0.98)
+            )
         if include_bass:
             bass_pitch = root - 12 if root >= 48 else root
             bass.notes.append(
-                pretty_midi.Note(velocity=min(127, velocity + 6), pitch=int(bass_pitch), start=t, end=t + chord_len * 0.95)
+                pretty_midi.Note(
+                    velocity=min(127, velocity + 6),
+                    pitch=int(bass_pitch),
+                    start=t,
+                    end=t + chord_len * 0.95,
+                )
             )
         t += chord_len
     pm.instruments.append(keys)
@@ -56,7 +64,11 @@ def progression_to_midi(
 
 
 def notes_to_midi(
-    notes: Iterable[dict], bpm: float = 90, program: int = LEAD, name: str = "Motif", beats_per_bar: int = 4
+    notes: Iterable[dict],
+    bpm: float = 90,
+    program: int = LEAD,
+    name: str = "Motif",
+    beats_per_bar: int = 4,
 ) -> pretty_midi.PrettyMIDI:
     """Notes are dicts with ``pitch``, ``start_beat``, ``duration_beats`` and optional ``velocity``."""
     beat = _beat_seconds(bpm)
@@ -66,7 +78,11 @@ def notes_to_midi(
     for n in notes:
         start = float(n["start_beat"]) * beat
         end = start + float(n["duration_beats"]) * beat
-        inst.notes.append(pretty_midi.Note(velocity=int(n.get("velocity", 90)), pitch=int(n["pitch"]), start=start, end=end))
+        inst.notes.append(
+            pretty_midi.Note(
+                velocity=int(n.get("velocity", 90)), pitch=int(n["pitch"]), start=start, end=end
+            )
+        )
     pm.instruments.append(inst)
     return pm
 

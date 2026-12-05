@@ -3,6 +3,7 @@
 All outputs are *estimates*. Tempo can land on half/double time, and key
 estimation on a full mix is ambiguous (relative major/minor in particular).
 """
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -62,12 +63,18 @@ def analyze_signal(y: np.ndarray, sr: int, waveform_points: int = 800) -> dict:
         "waveform": waveform_peaks(y, waveform_points),
     }
     if duration < 0.5 or float(np.max(np.abs(y))) < 1e-4:
-        result.update({
-            "tempo_bpm": None, "beat_count": 0, "key": estimate_key(np.ones(12)),
-            "rms": {"mean": 0.0, "max": 0.0, "curve": []},
-            "chroma_mean": [0.0] * 12, "mfcc_mean": [], "spectral_centroid_hz": None,
-            "warnings": ["Audio is too short or silent for reliable analysis."],
-        })
+        result.update(
+            {
+                "tempo_bpm": None,
+                "beat_count": 0,
+                "key": estimate_key(np.ones(12)),
+                "rms": {"mean": 0.0, "max": 0.0, "curve": []},
+                "chroma_mean": [0.0] * 12,
+                "mfcc_mean": [],
+                "spectral_centroid_hz": None,
+                "warnings": ["Audio is too short or silent for reliable analysis."],
+            }
+        )
         return result
 
     hop = 512
@@ -90,37 +97,50 @@ def analyze_signal(y: np.ndarray, sr: int, waveform_points: int = 800) -> dict:
         warnings.append("Tempo may be detected at half or double time; verify by ear.")
     key = estimate_key(chroma_mean)
     if key["confidence"] < 0.1:
-        warnings.append("Key estimate is ambiguous; relative major/minor or modal centres are likely.")
+        warnings.append(
+            "Key estimate is ambiguous; relative major/minor or modal centres are likely."
+        )
 
-    result.update({
-        "tempo_bpm": round(tempo_bpm, 2) if tempo_bpm else None,
-        "tempo_alternatives": [round(tempo_bpm / 2, 2), round(tempo_bpm * 2, 2)] if tempo_bpm else [],
-        "beat_count": int(len(beats)),
-        "beat_times": [round(float(t), 3) for t in librosa.frames_to_time(beats, sr=sr, hop_length=hop)[:512]],
-        "key": key,
-        "rms": {
-            "mean": round(float(rms.mean()), 5),
-            "max": round(float(rms.max()), 5),
-            "curve": [round(float(rms[i]), 5) for i in curve_idx],
-        },
-        "chroma_mean": [round(float(v), 4) for v in chroma_mean],
-        "chroma_labels": NOTE_NAMES,
-        "mfcc_mean": [round(float(v), 3) for v in mfcc.mean(axis=1)],
-        "mfcc_std": [round(float(v), 3) for v in mfcc.std(axis=1)],
-        "spectral_centroid_hz": round(float(centroid.mean()), 1),
-        "warnings": warnings,
-    })
+    result.update(
+        {
+            "tempo_bpm": round(tempo_bpm, 2) if tempo_bpm else None,
+            "tempo_alternatives": [round(tempo_bpm / 2, 2), round(tempo_bpm * 2, 2)]
+            if tempo_bpm
+            else [],
+            "beat_count": int(len(beats)),
+            "beat_times": [
+                round(float(t), 3)
+                for t in librosa.frames_to_time(beats, sr=sr, hop_length=hop)[:512]
+            ],
+            "key": key,
+            "rms": {
+                "mean": round(float(rms.mean()), 5),
+                "max": round(float(rms.max()), 5),
+                "curve": [round(float(rms[i]), 5) for i in curve_idx],
+            },
+            "chroma_mean": [round(float(v), 4) for v in chroma_mean],
+            "chroma_labels": NOTE_NAMES,
+            "mfcc_mean": [round(float(v), 3) for v in mfcc.mean(axis=1)],
+            "mfcc_std": [round(float(v), 3) for v in mfcc.std(axis=1)],
+            "spectral_centroid_hz": round(float(centroid.mean()), 1),
+            "warnings": warnings,
+        }
+    )
     return result
 
 
-def load_audio(path: str | Path, sr: int = DEFAULT_SR, max_seconds: float | None = 600) -> tuple[np.ndarray, int]:
+def load_audio(
+    path: str | Path, sr: int = DEFAULT_SR, max_seconds: float | None = 600
+) -> tuple[np.ndarray, int]:
     import librosa
 
     y, sr_out = librosa.load(str(path), sr=sr, mono=True, duration=max_seconds)
     return y, int(sr_out)
 
 
-def analyze_file(path: str | Path, max_seconds: float | None = 600, waveform_points: int = 800) -> dict:
+def analyze_file(
+    path: str | Path, max_seconds: float | None = 600, waveform_points: int = 800
+) -> dict:
     y, sr = load_audio(path, max_seconds=max_seconds)
     out = analyze_signal(y, sr, waveform_points)
     out["analyzed_seconds_cap"] = max_seconds

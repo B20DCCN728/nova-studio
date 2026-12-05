@@ -14,7 +14,9 @@ def test_progression_midi_roundtrip():
     pm = pretty_midi.PrettyMIDI(io.BytesIO(data))
     assert [i.name for i in pm.instruments] == ["Chords", "Bass"]
     assert len(pm.instruments[0].notes) == 4 * 5
-    assert 4 * 4 * 60 / 94 * 0.97 < pm.get_end_time() <= 4 * 4 * 60 / 94  # notes release just before the bar line
+    assert (
+        4 * 4 * 60 / 94 * 0.97 < pm.get_end_time() <= 4 * 4 * 60 / 94
+    )  # notes release just before the bar line
     assert abs(pm.get_tempo_changes()[1][0] - 94) < 0.01
 
 

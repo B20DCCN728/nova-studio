@@ -4,6 +4,7 @@ Progressive streams (Opus/AAC) support HTTP Range, ETag and Last-Modified via
 Starlette's FileResponse. HLS renditions are generated on request (or always
 with AUTO_HLS=true) and served as static files.
 """
+
 from __future__ import annotations
 
 import logging
@@ -67,6 +68,7 @@ def _original(t: Track) -> Path:
 
 
 # ---------------------------------------------------------------- background jobs
+
 
 def process_track(track_id: str, make_hls: bool = False) -> None:
     """Analyze, compute peaks and transcode. Runs in a worker thread."""
@@ -134,6 +136,7 @@ def build_hls(track_id: str) -> None:
 
 # ---------------------------------------------------------------- endpoints
 
+
 @router.get("", response_model=list[TrackOut])
 def list_tracks(project_id: int | None = None, db: Session = Depends(get_db), limit: int = 200):
     q = select(Track).order_by(Track.created_at.desc()).limit(max(1, min(limit, 500)))
@@ -176,9 +179,17 @@ async def upload_track(
         shutil.rmtree(d, ignore_errors=True)
         raise
     t = Track(
-        id=track_id, project_id=project_id, title=(title or Path(name).stem)[:200], artist=artist, kind=kind,
-        original_filename=name[:300], original_ext=ext, size_bytes=size, status="processing",
-        formats={}, hls_status="processing" if (hls or settings.auto_hls) else "none",
+        id=track_id,
+        project_id=project_id,
+        title=(title or Path(name).stem)[:200],
+        artist=artist,
+        kind=kind,
+        original_filename=name[:300],
+        original_ext=ext,
+        size_bytes=size,
+        status="processing",
+        formats={},
+        hls_status="processing" if (hls or settings.auto_hls) else "none",
     )
     db.add(t)
     db.commit()
@@ -212,7 +223,12 @@ def delete_track(track_id: str, db: Session = Depends(get_db)):
 
 
 @router.get("/{track_id}/stream")
-def stream(track_id: str, request: Request, format: str = Query("auto", pattern="^(auto|opus|aac|original)$"), db: Session = Depends(get_db)):
+def stream(
+    track_id: str,
+    request: Request,
+    format: str = Query("auto", pattern="^(auto|opus|aac|original)$"),
+    db: Session = Depends(get_db),
+):
     """Progressive stream with Range support. ``auto`` picks Opus unless the client prefers AAC."""
     t = _get(db, track_id)
     d = track_dir(t.id)

@@ -3,6 +3,7 @@
 This is a rule-based idea generator (chord tones on strong beats, stepwise
 scale motion on weak beats), not a trained melody model.
 """
+
 from __future__ import annotations
 
 import random
@@ -88,13 +89,15 @@ def generate_motif(
                     step = rng.choice([-2, -1, -1, 1, 1, 2])
                     pitch = pool[max(0, min(len(pool) - 1, idx + step))]
                 vel = 96 if start == 0 else (86 if strong else 74 + rng.randint(-6, 6))
-                notes.append({
-                    "pitch": pitch,
-                    "name": midi_to_name(pitch, flats),
-                    "start_beat": round(bar * 4 + start, 4),
-                    "duration_beats": dur,
-                    "velocity": vel,
-                })
+                notes.append(
+                    {
+                        "pitch": pitch,
+                        "name": midi_to_name(pitch, flats),
+                        "start_beat": round(bar * 4 + start, 4),
+                        "duration_beats": dur,
+                        "velocity": vel,
+                    }
+                )
                 prev = pitch
             bar += 1
     return {

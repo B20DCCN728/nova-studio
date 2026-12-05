@@ -36,9 +36,23 @@ def test_scale_spelling():
 
 def test_diatonic_sevenths_in_c_major():
     assert [c.symbol for c in diatonic_chords("C", "major", "seventh")] == [
-        "Cmaj7", "Dm7", "Em7", "Fmaj7", "G7", "Am7", "Bm7b5",
+        "Cmaj7",
+        "Dm7",
+        "Em7",
+        "Fmaj7",
+        "G7",
+        "Am7",
+        "Bm7b5",
     ]
-    assert [c.roman for c in diatonic_chords("C", "major", "triad")] == ["I", "ii", "iii", "IV", "V", "vi", "vii°"]
+    assert [c.roman for c in diatonic_chords("C", "major", "triad")] == [
+        "I",
+        "ii",
+        "iii",
+        "IV",
+        "V",
+        "vi",
+        "vii°",
+    ]
 
 
 def test_extended_progression_f_sharp_minor():
