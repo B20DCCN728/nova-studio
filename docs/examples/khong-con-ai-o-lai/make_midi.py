@@ -1,13 +1,13 @@
 """Regenerate the MIDI guide files for the example project.
 
-Run from the repository root:  python projects/khong-con-ai-o-lai/make_midi.py
+Run from the repository root:  cd backend && uv run python ../docs/examples/khong-con-ai-o-lai/make_midi.py
 """
 import json
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1]))
+sys.path.insert(0, str(HERE.parents[2] / "backend"))
 
 from engine.harmony_engine.theory import build_progression  # noqa: E402
 from engine.melody_engine.motif import generate_motif  # noqa: E402

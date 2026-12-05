@@ -1,0 +1,37 @@
+name: 🐛 Báo lỗi
+description: Có gì đó không chạy như mong đợi
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Chuyện gì xảy ra?
+      description: Mô tả lỗi và điều bạn mong đợi.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Cách tái hiện
+      placeholder: |
+        1. Mở Beat Studio
+        2. Chọn Drill, bấm ▶
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Khu vực
+      options: [Beat Studio, Lyrics, Harmony & MIDI, Vocal pitch, Library / player, Agents / LLM, Models & keys, Backend API, Khác]
+  - type: input
+    id: env
+    attributes:
+      label: Môi trường
+      placeholder: Windows 11, Chrome 140, Ollama 0.40 / Claude Sonnet 5.5
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log / ảnh chụp
+      description: Nhớ xoá khoá API trước khi dán.
+      render: shell

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Báo lỗ hổng bảo mật
+    url: https://github.com/B20DCCN728/nova-studio/security/advisories/new
+    about: Báo riêng tư, đừng mở issue công khai.

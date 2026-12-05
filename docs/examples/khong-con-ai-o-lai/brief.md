@@ -27,4 +27,4 @@ guide in this folder were written for this repository and are free to use as a t
 4. Record a guide vocal and run **Vocal pitch** on the dry stem for the hook.
 5. Bounce a rough mix and run **Audio analysis** to sanity-check tempo, key and levels.
 
-Regenerate the MIDI at any time with `python projects/khong-con-ai-o-lai/make_midi.py`.
+Regenerate the MIDI at any time with `cd backend && uv run python ../docs/examples/khong-con-ai-o-lai/make_midi.py`.

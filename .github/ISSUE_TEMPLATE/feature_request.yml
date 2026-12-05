@@ -1,0 +1,24 @@
+name: ✨ Đề xuất tính năng
+description: Ý tưởng để Nova Studio chất hơn
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Bạn đang muốn làm gì?
+      description: Kể bối cảnh sáng tác/biểu diễn của bạn.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Ý tưởng
+    validations:
+      required: true
+  - type: checkboxes
+    id: ethics
+    attributes:
+      label: AI có trách nhiệm
+      options:
+        - label: Đề xuất không nhái giọng/tên nghệ sĩ thật và không dùng nhạc không có giấy phép.
+          required: true

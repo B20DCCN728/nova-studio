@@ -1,6 +1,13 @@
 {
   "name": "nova-frontend",
   "version": "0.3.0",
+  "description": "Nova Studio web app: dashboard, Beat Studio, multi-model AI assistant",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/B20DCCN728/nova-studio.git",
+    "directory": "frontend"
+  },
   "private": true,
   "type": "module",
   "scripts": {

@@ -1,6 +1,9 @@
 [project]
 name = "nova-backend"
-version = "0.1.0"
+version = "0.3.0"
+description = "Nova Studio backend: modular FastAPI core, multi-provider LLM router, music engine"
+license = "MIT"
+readme = "../README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "anthropic>=2.17.0",
